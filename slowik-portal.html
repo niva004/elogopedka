@@ -1,0 +1,1743 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Słowik — Marta Wajdziak | Logopeda online dla dzieci | elogopedka.pl</title>
+<meta name="description" content="Terapia logopedyczna online dla dzieci w całej Polsce. Wady wymowy, opóźniony rozwój mowy, jąkanie, dwujęzyczność. Umów konsultację (45 min) — Marta Wajdziak, logopeda i pedagog.">
+
+<!-- Fonty z obsługą polskich znaków (latin-ext) -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Hanken+Grotesk:wght@400;500;600;700&display=swap&subset=latin-ext" rel="stylesheet">
+
+<style>
+/* ==========================================================================
+   SŁOWIK — portal logopedyczny (elogopedka.pl)
+   Wszystkie klasy z prefiksem .sw- aby uniknąć konfliktów z motywem WordPress.
+   ========================================================================== */
+.sw-portal {
+  /* --- Paleta --- */
+  --sw-cream: #FAF4E9;
+  --sw-cream-deep: #F3EAD8;
+  --sw-pine: #1E4A3F;
+  --sw-pine-deep: #16382F;
+  --sw-coral: #E97B57;
+  --sw-coral-deep: #D9663F;
+  --sw-butter: #EEBB5E;
+  --sw-ink: #243029;
+  --sw-ink-soft: #4C5A50;
+  --sw-white: #FFFDF8;
+
+  /* --- Typografia --- */
+  --sw-font-display: "Fraunces", Georgia, "Times New Roman", serif;
+  --sw-font-body: "Hanken Grotesk", "Segoe UI", sans-serif;
+
+  /* --- Rytm --- */
+  --sw-radius-s: 14px;
+  --sw-radius-m: 22px;
+  --sw-radius-l: 34px;
+  --sw-shadow-card: 0 10px 30px -12px rgba(36, 48, 41, 0.18);
+  --sw-shadow-lift: 0 22px 44px -18px rgba(36, 48, 41, 0.28);
+
+  font-family: var(--sw-font-body);
+  color: var(--sw-ink);
+  background-color: var(--sw-cream);
+  /* Subtelna ziarnistość tła (inline SVG noise) */
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.05'/%3E%3C/svg%3E");
+  font-size: 1.0625rem;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+}
+
+.sw-portal *,
+.sw-portal *::before,
+.sw-portal *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+.sw-portal img, .sw-portal svg { display: block; max-width: 100%; }
+.sw-portal a { color: inherit; text-decoration: none; }
+.sw-portal ul { list-style: none; }
+.sw-portal button { font: inherit; cursor: pointer; background: none; border: none; color: inherit; }
+
+.sw-portal :focus-visible {
+  outline: 3px solid var(--sw-butter);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
+
+/* --- Układ --- */
+.sw-container {
+  width: min(1140px, calc(100% - 2.5rem));
+  margin-inline: auto;
+}
+
+.sw-section { padding-block: clamp(4rem, 9vw, 6.5rem); position: relative; }
+
+/* --- Nagłówki --- */
+.sw-portal h1, .sw-portal h2, .sw-portal h3 {
+  font-family: var(--sw-font-display);
+  font-weight: 600;
+  line-height: 1.15;
+  color: var(--sw-pine);
+  letter-spacing: -0.01em;
+}
+
+.sw-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--sw-coral-deep);
+  margin-bottom: 1rem;
+}
+.sw-kicker::before {
+  content: "";
+  width: 26px; height: 2px;
+  border-radius: 2px;
+  background: var(--sw-coral);
+}
+
+.sw-section-title {
+  font-size: clamp(1.85rem, 4.4vw, 2.7rem);
+  max-width: 22ch;
+  margin-bottom: 1rem;
+}
+.sw-section-lead {
+  color: var(--sw-ink-soft);
+  max-width: 58ch;
+  margin-bottom: clamp(2rem, 5vw, 3.25rem);
+}
+
+/* --- Przyciski --- */
+.sw-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  padding: 0.95rem 1.8rem;
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: 1rem;
+  line-height: 1.2;
+  transition: transform 0.22s ease, box-shadow 0.22s ease, background-color 0.22s ease;
+  will-change: transform;
+}
+.sw-btn--primary {
+  background: var(--sw-coral);
+  color: var(--sw-white);
+  box-shadow: 0 12px 24px -10px rgba(233, 123, 87, 0.55);
+}
+.sw-btn--primary:hover {
+  background: var(--sw-coral-deep);
+  transform: translateY(-2px);
+  box-shadow: 0 18px 30px -10px rgba(217, 102, 63, 0.5);
+}
+.sw-btn--ghost {
+  background: transparent;
+  color: var(--sw-pine);
+  box-shadow: inset 0 0 0 2px rgba(30, 74, 63, 0.35);
+}
+.sw-btn--ghost:hover {
+  box-shadow: inset 0 0 0 2px var(--sw-pine);
+  transform: translateY(-2px);
+}
+.sw-btn--light {
+  background: var(--sw-butter);
+  color: var(--sw-pine-deep);
+  box-shadow: 0 12px 24px -12px rgba(238, 187, 94, 0.6);
+}
+.sw-btn--light:hover { transform: translateY(-2px); background: #F2C677; }
+
+/* ==========================================================================
+   1. NAWIGACJA
+   ========================================================================== */
+.sw-nav {
+  position: sticky;
+  top: 0;
+  z-index: 60;
+  background: rgba(250, 244, 233, 0.92);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  transition: box-shadow 0.3s ease;
+}
+.sw-nav.is-scrolled { box-shadow: 0 8px 24px -14px rgba(36, 48, 41, 0.35); }
+
+.sw-nav__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  padding-block: 0.9rem;
+}
+
+.sw-logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  font-family: var(--sw-font-display);
+  font-weight: 700;
+  font-size: 1.45rem;
+  color: var(--sw-pine);
+}
+.sw-logo svg { width: 42px; height: 42px; flex-shrink: 0; }
+.sw-logo small {
+  display: block;
+  font-family: var(--sw-font-body);
+  font-size: 0.66rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--sw-coral-deep);
+  line-height: 1;
+  margin-top: 2px;
+}
+
+.sw-nav__links {
+  display: flex;
+  align-items: center;
+  gap: clamp(1rem, 2.2vw, 1.9rem);
+  font-weight: 600;
+  font-size: 0.97rem;
+}
+.sw-nav__links a {
+  position: relative;
+  padding-block: 0.35rem;
+  color: var(--sw-ink);
+  transition: color 0.2s ease;
+}
+.sw-nav__links a::after {
+  content: "";
+  position: absolute;
+  left: 0; bottom: 0;
+  width: 100%; height: 2px;
+  border-radius: 2px;
+  background: var(--sw-coral);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.25s ease;
+}
+.sw-nav__links a:hover { color: var(--sw-pine); }
+.sw-nav__links a:hover::after { transform: scaleX(1); }
+
+.sw-nav__patient {
+  color: var(--sw-ink-soft) !important;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+.sw-nav__patient svg { width: 15px; height: 15px; }
+
+.sw-nav__cta { white-space: nowrap; padding: 0.7rem 1.4rem; font-size: 0.95rem; }
+
+/* Hamburger */
+.sw-burger {
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  gap: 5px;
+  width: 44px; height: 44px;
+  align-items: center;
+  border-radius: 12px;
+}
+.sw-burger span {
+  display: block;
+  width: 24px; height: 2.5px;
+  border-radius: 3px;
+  background: var(--sw-pine);
+  transition: transform 0.3s ease, opacity 0.3s ease;
+}
+.sw-burger[aria-expanded="true"] span:nth-child(1) { transform: translateY(7.5px) rotate(45deg); }
+.sw-burger[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
+.sw-burger[aria-expanded="true"] span:nth-child(3) { transform: translateY(-7.5px) rotate(-45deg); }
+
+@media (max-width: 920px) {
+  .sw-burger { display: flex; }
+  .sw-nav__cta { display: none; }
+  .sw-nav__links {
+    position: absolute;
+    top: 100%; left: 0; right: 0;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    background: var(--sw-cream);
+    box-shadow: 0 24px 36px -18px rgba(36, 48, 41, 0.3);
+    padding: 0.75rem 1.25rem 1.5rem;
+    display: none;
+  }
+  .sw-nav__links.is-open { display: flex; }
+  .sw-nav__links a {
+    padding: 0.85rem 0.5rem;
+    border-bottom: 1px solid rgba(36, 48, 41, 0.08);
+    font-size: 1.05rem;
+  }
+  .sw-nav__links a::after { display: none; }
+  .sw-nav__links .sw-nav__cta-mobile {
+    margin-top: 1rem;
+    border-bottom: none;
+    text-align: center;
+  }
+}
+@media (min-width: 921px) {
+  .sw-nav__cta-mobile { display: none !important; }
+}
+
+/* ==========================================================================
+   2. HERO
+   ========================================================================== */
+.sw-hero {
+  position: relative;
+  padding-block: clamp(3.5rem, 8vw, 6.5rem) clamp(4rem, 9vw, 7rem);
+  overflow: clip;
+}
+.sw-hero__blob {
+  position: absolute;
+  top: -120px; right: -160px;
+  width: clamp(420px, 52vw, 720px);
+  opacity: 0.9;
+  pointer-events: none;
+  animation: sw-float 14s ease-in-out infinite alternate;
+}
+.sw-hero__blob--small {
+  top: auto; right: auto;
+  bottom: -140px; left: -180px;
+  width: clamp(300px, 36vw, 480px);
+  opacity: 0.55;
+  animation-duration: 18s;
+  animation-delay: -6s;
+}
+@keyframes sw-float {
+  from { transform: translateY(0) rotate(0deg); }
+  to   { transform: translateY(26px) rotate(4deg); }
+}
+
+.sw-hero__grid {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+  gap: clamp(2.5rem, 6vw, 5rem);
+  align-items: center;
+}
+@media (max-width: 860px) {
+  .sw-hero__grid { grid-template-columns: 1fr; }
+}
+
+.sw-hero h1 {
+  font-size: clamp(2.4rem, 6vw, 3.9rem);
+  font-weight: 600;
+  margin-bottom: 1.35rem;
+}
+.sw-hero__accent {
+  position: relative;
+  display: inline-block;
+  color: var(--sw-coral-deep);
+  font-style: italic;
+  font-weight: 500;
+}
+/* Odręczna falka pod akcentem */
+.sw-hero__accent::after {
+  content: "";
+  position: absolute;
+  left: 2%; right: 2%;
+  bottom: -0.18em;
+  height: 0.32em;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 14' preserveAspectRatio='none'%3E%3Cpath d='M2 9 C 18 2, 32 12, 48 7 S 80 2, 96 8 S 112 10, 118 6' fill='none' stroke='%23EEBB5E' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+}
+
+.sw-hero__sub {
+  font-size: clamp(1.05rem, 2vw, 1.2rem);
+  color: var(--sw-ink-soft);
+  max-width: 52ch;
+  margin-bottom: 2.1rem;
+}
+
+.sw-hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.9rem;
+  margin-bottom: 1.4rem;
+}
+
+.sw-hero__trust {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5rem 0.75rem;
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--sw-pine);
+  margin-bottom: 2.75rem;
+}
+.sw-hero__trust span + span::before {
+  content: "•";
+  color: var(--sw-coral);
+  margin-right: 0.75rem;
+}
+
+.sw-hero__stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+  max-width: 520px;
+}
+@media (max-width: 480px) {
+  .sw-hero__stats { grid-template-columns: 1fr; max-width: 280px; }
+}
+.sw-stat {
+  background: var(--sw-white);
+  border: 1px solid rgba(30, 74, 63, 0.1);
+  border-radius: var(--sw-radius-m);
+  padding: 1rem 1.1rem;
+  box-shadow: var(--sw-shadow-card);
+}
+.sw-stat strong {
+  display: block;
+  font-family: var(--sw-font-display);
+  font-size: 1.7rem;
+  font-weight: 700;
+  color: var(--sw-coral-deep);
+  line-height: 1.1;
+}
+.sw-stat span { font-size: 0.84rem; color: var(--sw-ink-soft); font-weight: 600; }
+
+/* Ilustracja hero — słowik w blobie */
+.sw-hero__art { position: relative; justify-self: center; width: min(100%, 430px); }
+.sw-hero__art-blob { width: 100%; height: auto; }
+.sw-hero__badge {
+  position: absolute;
+  bottom: 8%; left: -6%;
+  background: var(--sw-white);
+  border-radius: var(--sw-radius-m);
+  padding: 0.8rem 1.15rem;
+  box-shadow: var(--sw-shadow-lift);
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--sw-pine);
+  animation: sw-float 9s ease-in-out infinite alternate;
+}
+.sw-hero__badge svg { width: 34px; height: 34px; flex-shrink: 0; }
+.sw-hero__badge em { display: block; font-style: normal; font-weight: 500; color: var(--sw-ink-soft); font-size: 0.78rem; }
+@media (max-width: 860px) {
+  .sw-hero__art { width: min(100%, 340px); }
+  .sw-hero__badge { left: 0; }
+}
+
+/* ==========================================================================
+   3. PASEK ZAUFANIA
+   ========================================================================== */
+.sw-trustbar {
+  background: var(--sw-pine);
+  color: var(--sw-cream);
+  border-radius: var(--sw-radius-l);
+  padding: clamp(1.6rem, 3.5vw, 2.2rem) clamp(1.4rem, 4vw, 3rem);
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.5rem 2.5rem;
+  position: relative;
+  overflow: hidden;
+}
+.sw-trustbar::before {
+  content: "";
+  position: absolute;
+  right: -70px; top: -70px;
+  width: 220px; height: 220px;
+  border-radius: 46% 54% 60% 40% / 50% 42% 58% 50%;
+  background: rgba(238, 187, 94, 0.14);
+}
+@media (max-width: 760px) {
+  .sw-trustbar { grid-template-columns: 1fr; }
+}
+.sw-trustbar__item {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.95rem;
+  position: relative;
+}
+.sw-trustbar__item svg {
+  width: 44px; height: 44px;
+  flex-shrink: 0;
+}
+.sw-trustbar__item strong {
+  display: block;
+  font-family: var(--sw-font-display);
+  font-size: 1.12rem;
+  font-weight: 600;
+  color: var(--sw-white);
+  margin-bottom: 0.2rem;
+}
+.sw-trustbar__item p { font-size: 0.92rem; color: rgba(250, 244, 233, 0.78); }
+
+/* ==========================================================================
+   4. OFERTA
+   ========================================================================== */
+.sw-offer__grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.4rem;
+}
+@media (max-width: 920px) { .sw-offer__grid { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 560px) { .sw-offer__grid { grid-template-columns: 1fr; } }
+
+.sw-card {
+  background: var(--sw-white);
+  border: 1px solid rgba(30, 74, 63, 0.09);
+  border-radius: var(--sw-radius-m);
+  padding: 1.8rem 1.6rem;
+  box-shadow: var(--sw-shadow-card);
+  transition: transform 0.28s ease, box-shadow 0.28s ease;
+}
+.sw-card:hover {
+  transform: translateY(-6px) rotate(-0.4deg);
+  box-shadow: var(--sw-shadow-lift);
+}
+.sw-card__icon {
+  width: 62px; height: 62px;
+  display: grid;
+  place-items: center;
+  margin-bottom: 1.2rem;
+  border-radius: 46% 54% 60% 40% / 50% 42% 58% 50%;
+  transition: border-radius 0.4s ease, transform 0.4s ease;
+}
+.sw-card:hover .sw-card__icon {
+  border-radius: 54% 46% 42% 58% / 44% 56% 44% 56%;
+  transform: rotate(-6deg) scale(1.06);
+}
+.sw-card__icon svg { width: 32px; height: 32px; }
+.sw-card__icon--green  { background: rgba(30, 74, 63, 0.12); }
+.sw-card__icon--coral  { background: rgba(233, 123, 87, 0.16); }
+.sw-card__icon--butter { background: rgba(238, 187, 94, 0.24); }
+.sw-card h3 { font-size: 1.22rem; margin-bottom: 0.55rem; }
+.sw-card p { font-size: 0.95rem; color: var(--sw-ink-soft); }
+
+/* ==========================================================================
+   5. JAK PRACUJĘ
+   ========================================================================== */
+.sw-how { background: var(--sw-cream-deep); border-radius: var(--sw-radius-l); }
+.sw-how .sw-section-inner { padding: clamp(3rem, 7vw, 5rem) clamp(1.4rem, 5vw, 4rem); }
+
+.sw-steps {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.6rem;
+  counter-reset: sw-step;
+  margin-bottom: clamp(2.25rem, 5vw, 3.5rem);
+  position: relative;
+}
+@media (max-width: 820px) { .sw-steps { grid-template-columns: 1fr; max-width: 520px; } }
+
+.sw-step {
+  position: relative;
+  background: var(--sw-white);
+  border-radius: var(--sw-radius-m);
+  padding: 2.1rem 1.6rem 1.7rem;
+  border: 1px solid rgba(30, 74, 63, 0.09);
+  box-shadow: var(--sw-shadow-card);
+  counter-increment: sw-step;
+}
+.sw-step::before {
+  content: counter(sw-step);
+  position: absolute;
+  top: -1.1rem; left: 1.4rem;
+  width: 2.5rem; height: 2.5rem;
+  display: grid;
+  place-items: center;
+  background: var(--sw-coral);
+  color: var(--sw-white);
+  font-family: var(--sw-font-display);
+  font-weight: 700;
+  font-size: 1.15rem;
+  border-radius: 46% 54% 60% 40% / 50% 42% 58% 50%;
+  box-shadow: 0 8px 16px -6px rgba(233, 123, 87, 0.55);
+}
+.sw-step h3 { font-size: 1.18rem; margin-bottom: 0.5rem; }
+.sw-step p { font-size: 0.95rem; color: var(--sw-ink-soft); }
+
+.sw-how__highlight {
+  background: var(--sw-pine);
+  color: var(--sw-cream);
+  border-radius: var(--sw-radius-m);
+  padding: clamp(1.8rem, 4vw, 2.6rem) clamp(1.5rem, 4vw, 2.8rem);
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 1.5rem 2rem;
+  align-items: center;
+  position: relative;
+  overflow: hidden;
+}
+.sw-how__highlight::after {
+  content: "";
+  position: absolute;
+  left: -60px; bottom: -80px;
+  width: 200px; height: 200px;
+  border-radius: 54% 46% 42% 58% / 44% 56% 44% 56%;
+  background: rgba(233, 123, 87, 0.18);
+}
+@media (max-width: 700px) { .sw-how__highlight { grid-template-columns: 1fr; } }
+.sw-how__highlight-icon { width: 64px; height: 64px; position: relative; z-index: 1; }
+.sw-how__highlight h3 {
+  color: var(--sw-white);
+  font-size: 1.35rem;
+  margin-bottom: 0.6rem;
+  position: relative; z-index: 1;
+}
+.sw-how__highlight ul {
+  position: relative; z-index: 1;
+  display: grid;
+  gap: 0.45rem;
+}
+.sw-how__highlight li {
+  display: flex;
+  gap: 0.6rem;
+  align-items: baseline;
+  font-size: 0.97rem;
+  color: rgba(250, 244, 233, 0.88);
+}
+.sw-how__highlight li::before {
+  content: "✦";
+  color: var(--sw-butter);
+  font-size: 0.8rem;
+  flex-shrink: 0;
+}
+
+/* ==========================================================================
+   6. STREFA RODZICA
+   ========================================================================== */
+.sw-parent__grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.4rem;
+  margin-bottom: 2.25rem;
+}
+@media (max-width: 820px) { .sw-parent__grid { grid-template-columns: 1fr; } }
+.sw-parent__note {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem 1.5rem;
+  background: rgba(238, 187, 94, 0.18);
+  border: 1.5px dashed rgba(238, 187, 94, 0.9);
+  border-radius: var(--sw-radius-m);
+  padding: 1.3rem 1.6rem;
+  font-weight: 600;
+  color: var(--sw-pine);
+}
+.sw-parent__note a {
+  color: var(--sw-coral-deep);
+  font-weight: 700;
+  border-bottom: 2px solid currentColor;
+  transition: color 0.2s ease;
+}
+.sw-parent__note a:hover { color: var(--sw-coral); }
+
+/* ==========================================================================
+   7. OPINIE
+   ========================================================================== */
+.sw-reviews { background: var(--sw-pine); border-radius: var(--sw-radius-l); overflow: hidden; }
+.sw-reviews .sw-section-inner { padding: clamp(3rem, 7vw, 5rem) clamp(1.4rem, 5vw, 4rem); position: relative; }
+.sw-reviews .sw-kicker { color: var(--sw-butter); }
+.sw-reviews .sw-kicker::before { background: var(--sw-butter); }
+.sw-reviews .sw-section-title { color: var(--sw-white); }
+.sw-reviews .sw-section-lead { color: rgba(250, 244, 233, 0.75); }
+
+.sw-reviews__grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.4rem;
+}
+@media (max-width: 880px) { .sw-reviews__grid { grid-template-columns: 1fr; } }
+
+.sw-review {
+  background: var(--sw-cream);
+  border-radius: var(--sw-radius-m);
+  padding: 1.7rem;
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.28s ease;
+}
+.sw-review:hover { transform: translateY(-5px); }
+.sw-review__stars {
+  display: flex;
+  gap: 0.2rem;
+  margin-bottom: 0.9rem;
+  color: var(--sw-butter);
+}
+.sw-review__stars svg { width: 17px; height: 17px; }
+.sw-review p { font-size: 0.97rem; color: var(--sw-ink); margin-bottom: 1.2rem; flex-grow: 1; }
+.sw-review footer {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--sw-pine);
+}
+.sw-review footer span { font-weight: 500; color: var(--sw-ink-soft); display: block; }
+.sw-review__avatar {
+  width: 42px; height: 42px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  border-radius: 46% 54% 60% 40% / 50% 42% 58% 50%;
+  background: var(--sw-butter);
+  color: var(--sw-pine-deep);
+  font-family: var(--sw-font-display);
+  font-weight: 700;
+  font-size: 1.05rem;
+}
+
+/* ==========================================================================
+   8. REZERWACJA
+   ========================================================================== */
+.sw-booking__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+  gap: clamp(2rem, 5vw, 4rem);
+  align-items: start;
+}
+@media (max-width: 880px) { .sw-booking__grid { grid-template-columns: 1fr; } }
+
+.sw-booking__perks { display: grid; gap: 1.1rem; margin-bottom: 2rem; }
+.sw-perk {
+  display: flex;
+  gap: 0.95rem;
+  align-items: flex-start;
+}
+.sw-perk svg { width: 40px; height: 40px; flex-shrink: 0; }
+.sw-perk strong { display: block; color: var(--sw-pine); font-size: 1.02rem; }
+.sw-perk span { font-size: 0.92rem; color: var(--sw-ink-soft); }
+
+.sw-booking__price {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.6rem;
+  background: var(--sw-white);
+  border: 1.5px solid rgba(30, 74, 63, 0.14);
+  border-radius: 999px;
+  padding: 0.8rem 1.6rem;
+  box-shadow: var(--sw-shadow-card);
+}
+.sw-booking__price strong {
+  font-family: var(--sw-font-display);
+  font-size: 1.85rem;
+  font-weight: 700;
+  color: var(--sw-coral-deep);
+}
+.sw-booking__price span { font-weight: 600; color: var(--sw-ink-soft); font-size: 0.95rem; }
+
+.sw-booking__panel {
+  background: var(--sw-white);
+  border: 1px solid rgba(30, 74, 63, 0.1);
+  border-radius: var(--sw-radius-l);
+  padding: clamp(1.6rem, 4vw, 2.4rem);
+  box-shadow: var(--sw-shadow-lift);
+  position: relative;
+}
+.sw-booking__panel::before {
+  content: "";
+  position: absolute;
+  top: -14px; right: 30px;
+  width: 56px; height: 56px;
+  border-radius: 46% 54% 60% 40% / 50% 42% 58% 50%;
+  background: var(--sw-butter);
+  opacity: 0.9;
+  z-index: -1;
+}
+.sw-booking__panel h3 { font-size: 1.3rem; margin-bottom: 0.4rem; }
+.sw-booking__panel > p { font-size: 0.93rem; color: var(--sw-ink-soft); margin-bottom: 1.4rem; }
+
+/* Slot na widżet rezerwacji (Amelia / WooCommerce) */
+.sw-booking__slot {
+  border: 2px dashed rgba(30, 74, 63, 0.3);
+  border-radius: var(--sw-radius-m);
+  background: rgba(250, 244, 233, 0.6);
+  min-height: 180px;
+  display: grid;
+  place-items: center;
+  text-align: center;
+  padding: 1.5rem;
+  margin-bottom: 1.4rem;
+  color: var(--sw-ink-soft);
+  font-size: 0.9rem;
+}
+.sw-booking__slot p { max-width: 36ch; }
+
+.sw-consent {
+  display: flex;
+  gap: 0.7rem;
+  align-items: flex-start;
+  font-size: 0.84rem;
+  color: var(--sw-ink-soft);
+  margin-bottom: 1.3rem;
+}
+.sw-consent input[type="checkbox"] {
+  margin-top: 0.22rem;
+  width: 1.1rem; height: 1.1rem;
+  flex-shrink: 0;
+  accent-color: var(--sw-pine);
+  cursor: pointer;
+}
+.sw-consent a { color: var(--sw-coral-deep); font-weight: 600; text-decoration: underline; }
+
+.sw-booking__cta { width: 100%; font-size: 1.08rem; padding-block: 1.1rem; }
+.sw-booking__payment {
+  margin-top: 1rem;
+  text-align: center;
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: var(--sw-ink-soft);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+}
+.sw-booking__payment svg { width: 18px; height: 18px; }
+
+/* ==========================================================================
+   9. FAQ
+   ========================================================================== */
+.sw-faq__list {
+  max-width: 760px;
+  display: grid;
+  gap: 0.85rem;
+}
+.sw-faq__item {
+  background: var(--sw-white);
+  border: 1px solid rgba(30, 74, 63, 0.1);
+  border-radius: var(--sw-radius-s);
+  overflow: hidden;
+  transition: box-shadow 0.25s ease;
+}
+.sw-faq__item.is-open { box-shadow: var(--sw-shadow-card); }
+.sw-faq__question {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  text-align: left;
+  padding: 1.15rem 1.4rem;
+  font-weight: 700;
+  font-size: 1.02rem;
+  color: var(--sw-pine);
+}
+.sw-faq__chevron {
+  width: 30px; height: 30px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: rgba(233, 123, 87, 0.14);
+  color: var(--sw-coral-deep);
+  transition: transform 0.3s ease, background-color 0.3s ease;
+}
+.sw-faq__chevron svg { width: 14px; height: 14px; }
+.sw-faq__item.is-open .sw-faq__chevron {
+  transform: rotate(180deg);
+  background: var(--sw-coral);
+  color: var(--sw-white);
+}
+.sw-faq__answer {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.35s ease;
+}
+.sw-faq__answer-inner { overflow: hidden; }
+.sw-faq__item.is-open .sw-faq__answer { grid-template-rows: 1fr; }
+.sw-faq__answer p {
+  padding: 0 1.4rem 1.3rem;
+  font-size: 0.95rem;
+  color: var(--sw-ink-soft);
+}
+
+/* ==========================================================================
+   10. STOPKA
+   ========================================================================== */
+.sw-footer {
+  background: var(--sw-pine-deep);
+  color: rgba(250, 244, 233, 0.82);
+  margin-top: clamp(3rem, 7vw, 5rem);
+  position: relative;
+}
+/* Falujący brzeg nad stopką */
+.sw-footer::before {
+  content: "";
+  position: absolute;
+  top: -38px; left: 0; right: 0;
+  height: 40px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 40' preserveAspectRatio='none'%3E%3Cpath d='M0 40 C 150 0, 300 38, 450 18 S 750 2, 900 24 S 1100 36, 1200 12 L 1200 40 Z' fill='%2316382F'/%3E%3C/svg%3E") bottom / 100% 100% no-repeat;
+}
+.sw-footer__inner { padding-block: clamp(3rem, 6vw, 4.5rem) 2rem; }
+.sw-footer__grid {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr 1fr;
+  gap: 2.5rem;
+  margin-bottom: 2.5rem;
+}
+@media (max-width: 820px) { .sw-footer__grid { grid-template-columns: 1fr; } }
+
+.sw-footer .sw-logo { color: var(--sw-cream); margin-bottom: 1rem; }
+.sw-footer .sw-logo small { color: var(--sw-butter); }
+.sw-footer__about { font-size: 0.93rem; max-width: 40ch; margin-bottom: 1.5rem; }
+
+.sw-footer h3 {
+  color: var(--sw-white);
+  font-size: 1.05rem;
+  margin-bottom: 1rem;
+}
+.sw-footer__list { display: grid; gap: 0.6rem; font-size: 0.94rem; }
+.sw-footer__list a { transition: color 0.2s ease; }
+.sw-footer__list a:hover { color: var(--sw-butter); }
+.sw-footer__list li { display: flex; gap: 0.6rem; align-items: baseline; }
+.sw-footer__list svg { width: 15px; height: 15px; flex-shrink: 0; transform: translateY(2px); color: var(--sw-butter); }
+
+.sw-footer__bottom {
+  border-top: 1px solid rgba(250, 244, 233, 0.14);
+  padding-top: 1.5rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  font-size: 0.84rem;
+  color: rgba(250, 244, 233, 0.55);
+}
+
+/* ==========================================================================
+   ANIMACJE WEJŚCIA (IntersectionObserver)
+   ========================================================================== */
+.sw-reveal {
+  opacity: 0;
+  transform: translateY(26px);
+  transition: opacity 0.7s ease, transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+  transition-delay: var(--sw-delay, 0s);
+}
+.sw-reveal.is-visible { opacity: 1; transform: translateY(0); }
+@media (prefers-reduced-motion: reduce) {
+  .sw-reveal { opacity: 1; transform: none; transition: none; }
+  .sw-hero__blob, .sw-hero__badge { animation: none; }
+}
+</style>
+</head>
+<body>
+<div class="sw-portal">
+
+  <!-- ======================================================================
+       1. NAWIGACJA
+       ====================================================================== -->
+  <header class="sw-nav" id="sw-nav">
+    <div class="sw-container sw-nav__inner">
+      <a href="#start" class="sw-logo" aria-label="Słowik — strona główna">
+        <!-- Logo: słowik z nutką -->
+        <svg viewBox="0 0 48 48" fill="none" aria-hidden="true">
+          <circle cx="24" cy="24" r="23" fill="#1E4A3F"/>
+          <path d="M14 30c0-7 5-12.5 11.5-12.5 3 0 5.5 1.2 7.2 3.2 1 1.2.7 2.4-.6 2.8l-3.4 1c2 .6 3.4 2 3.4 4.4 0 4.4-4 7.6-9.1 7.6-5.3 0-9-2.7-9-6.5z" fill="#FAF4E9"/>
+          <circle cx="29.5" cy="20.6" r="1.3" fill="#1E4A3F"/>
+          <path d="M33.5 22.5l4.5-1.4-4 3.2z" fill="#E97B57"/>
+          <path d="M18 36.5c.4 1.6.4 2.8 0 4M22 37c.3 1.3.3 2.4 0 3.5" stroke="#FAF4E9" stroke-width="1.6" stroke-linecap="round"/>
+          <path d="M36.5 12.5v5.2a1.9 1.9 0 1 1-1.2-1.8v-4.2l4-1.2v4.4a1.9 1.9 0 1 1-1.2-1.8V11l-1.6.5z" fill="#EEBB5E"/>
+        </svg>
+        <span>Słowik<small>elogopedka.pl</small></span>
+      </a>
+
+      <nav class="sw-nav__links" id="sw-nav-links" aria-label="Nawigacja główna">
+        <a href="#oferta">Oferta</a>
+        <a href="#jak-pracuje">Jak pracuję</a>
+        <a href="#strefa-rodzica">Strefa rodzica</a>
+        <a href="#opinie">Opinie</a>
+        <a href="#kontakt">Kontakt</a>
+        <!-- Placeholder: przyszły panel logowania pacjenta -->
+        <a href="#" class="sw-nav__patient" title="Strefa pacjenta — już wkrótce">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
+          Strefa pacjenta
+        </a>
+        <a href="#rezerwacja" class="sw-btn sw-btn--primary sw-nav__cta-mobile">Umów konsultację</a>
+      </nav>
+
+      <a href="#rezerwacja" class="sw-btn sw-btn--primary sw-nav__cta">Umów konsultację</a>
+
+      <button class="sw-burger" id="sw-burger" aria-expanded="false" aria-controls="sw-nav-links" aria-label="Otwórz menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <main id="start">
+
+    <!-- ====================================================================
+         2. HERO
+         ==================================================================== -->
+    <section class="sw-hero" aria-labelledby="sw-hero-title">
+      <svg class="sw-hero__blob" viewBox="0 0 600 600" aria-hidden="true">
+        <path fill="#EEBB5E" opacity="0.28" d="M433 76c54 36 96 95 105 159 9 65-15 135-62 180s-117 65-182 60-125-35-163-84S82 273 95 207s60-117 119-141c60-25 132-25 219 10z"/>
+      </svg>
+      <svg class="sw-hero__blob sw-hero__blob--small" viewBox="0 0 600 600" aria-hidden="true">
+        <path fill="#E97B57" opacity="0.18" d="M448 96c47 41 76 106 76 169 0 64-29 126-76 167-46 41-110 61-172 55-63-6-124-38-158-89-35-51-43-121-22-180 20-59 69-107 126-129 58-22 124-19 180 7h46z"/>
+      </svg>
+
+      <div class="sw-container sw-hero__grid">
+        <div>
+          <h1 id="sw-hero-title" class="sw-reveal">
+            Pomagam dzieciom odnaleźć <span class="sw-hero__accent">radość mówienia</span>
+          </h1>
+          <p class="sw-hero__sub sw-reveal" style="--sw-delay:0.1s">
+            Nazywam się Marta Wajdziak. Jestem logopedą i pedagogiem — od lat pracuję
+            z dziećmi, które potrzebują wsparcia w rozwoju mowy. Prowadzę terapię online:
+            skuteczną, przyjazną i dopasowaną do Twojego dziecka, bez wychodzenia z domu.
+          </p>
+          <div class="sw-hero__actions sw-reveal" style="--sw-delay:0.2s">
+            <a href="#rezerwacja" class="sw-btn sw-btn--primary">
+              Umów konsultację (45 min)
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </a>
+            <a href="#jak-pracuje" class="sw-btn sw-btn--ghost">Zobacz, jak pracuję</a>
+          </div>
+          <p class="sw-hero__trust sw-reveal" style="--sw-delay:0.28s">
+            <span>terapia online</span><span>bez kolejek</span><span>dogodne terminy</span>
+          </p>
+          <div class="sw-hero__stats">
+            <div class="sw-stat sw-reveal" style="--sw-delay:0.34s">
+              <strong>[10+]</strong>
+              <span>lat doświadczenia</span>
+            </div>
+            <div class="sw-stat sw-reveal" style="--sw-delay:0.42s">
+              <strong>[200+]</strong>
+              <span>dzieci objętych terapią</span>
+            </div>
+            <div class="sw-stat sw-reveal" style="--sw-delay:0.5s">
+              <strong>[98%]</strong>
+              <span>zadowolonych rodziców</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="sw-hero__art sw-reveal" style="--sw-delay:0.18s">
+          <!-- Ilustracja: słowik na gałązce w organicznym blobie -->
+          <svg class="sw-hero__art-blob" viewBox="0 0 440 440" aria-hidden="true">
+            <path fill="#1E4A3F" d="M331 51c43 26 76 71 84 120 9 50-7 105-41 141-34 37-86 56-137 57-52 1-104-16-136-52C69 281 57 226 65 175c8-50 35-95 76-119 41-25 95-29 190-5z"/>
+            <path fill="#FAF4E9" opacity="0.07" d="M331 51c43 26 76 71 84 120l-200 220c-52 1-104-16-136-52C69 281 57 226 65 175c8-50 35-95 76-119 41-25 95-29 190-5z"/>
+            <!-- gałązka -->
+            <path d="M70 312c70 8 160 8 300-28" stroke="#EEBB5E" stroke-width="7" stroke-linecap="round" fill="none"/>
+            <path d="M150 316c-8-14-22-22-38-24M255 305c-4-15-14-26-29-31" stroke="#EEBB5E" stroke-width="5" stroke-linecap="round" fill="none"/>
+            <ellipse cx="106" cy="284" rx="13" ry="20" fill="#2C6353" transform="rotate(-35 106 284)"/>
+            <ellipse cx="222" cy="268" rx="12" ry="18" fill="#2C6353" transform="rotate(-25 222 268)"/>
+            <!-- słowik -->
+            <g transform="translate(146 128)">
+              <path d="M28 116c-16-22-14-58 8-78 21-19 53-21 75-5 7 5 7 13-1 17l-13 6c14 1 27 9 32 23 8 23-6 49-32 60-31 13-56 1-69-23z" fill="#FAF4E9"/>
+              <path d="M36 110c-7-16-3-38 12-50" stroke="#E9DFC8" stroke-width="5" stroke-linecap="round" fill="none"/>
+              <circle cx="92" cy="38" r="4.5" fill="#243029"/>
+              <path d="M112 44l22-6-19 15z" fill="#E97B57"/>
+              <path d="M58 138c2 9 1 16-2 23M76 141c2 7 1 13-1 19" stroke="#FAF4E9" stroke-width="6" stroke-linecap="round"/>
+              <!-- skrzydło -->
+              <path d="M44 78c12-10 32-12 46-4-4 16-20 28-38 28-12 0-16-14-8-24z" fill="#EEBB5E" opacity="0.92"/>
+            </g>
+            <!-- nutki -->
+            <g fill="#EEBB5E">
+              <path d="M312 110v26a8 8 0 1 1-5-7.5V108l17-5v22a8 8 0 1 1-5-7.5V97l-7 2v11z"/>
+              <circle cx="338" cy="76" r="5"/>
+              <path d="M341 73V52l4-1v21z"/>
+            </g>
+            <g fill="#E97B57" opacity="0.9">
+              <circle cx="106" cy="106" r="4.5"/>
+              <path d="M109 103V85l3.5-1v18z"/>
+            </g>
+          </svg>
+          <div class="sw-hero__badge">
+            <svg viewBox="0 0 40 40" fill="none" aria-hidden="true">
+              <circle cx="20" cy="20" r="19" fill="#EEBB5E"/>
+              <path d="M12 21l5.5 5.5L28 15" stroke="#1E4A3F" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <div>
+              Pierwsza konsultacja z diagnozą
+              <em>plan terapii już po pierwszym spotkaniu</em>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         3. PASEK ZAUFANIA
+         ==================================================================== -->
+    <section class="sw-container" aria-label="Dlaczego warto">
+      <div class="sw-trustbar">
+        <div class="sw-trustbar__item sw-reveal">
+          <svg viewBox="0 0 48 48" fill="none" aria-hidden="true">
+            <circle cx="24" cy="24" r="22" fill="rgba(238,187,94,0.18)"/>
+            <path d="M24 12l3.2 6.6 7.3 1-5.3 5.1 1.3 7.2-6.5-3.4-6.5 3.4 1.3-7.2-5.3-5.1 7.3-1z" fill="#EEBB5E"/>
+          </svg>
+          <div>
+            <strong>Logopeda i pedagog</strong>
+            <p>Wieloletnie doświadczenie w pracy z dziećmi — łączę wiedzę logopedyczną z warsztatem pedagoga.</p>
+          </div>
+        </div>
+        <div class="sw-trustbar__item sw-reveal" style="--sw-delay:0.12s">
+          <svg viewBox="0 0 48 48" fill="none" aria-hidden="true">
+            <circle cx="24" cy="24" r="22" fill="rgba(238,187,94,0.18)"/>
+            <circle cx="24" cy="24" r="11" stroke="#EEBB5E" stroke-width="2.5"/>
+            <path d="M13 24h22M24 13c-7 6-7 16 0 22 7-6 7-16 0-22z" stroke="#EEBB5E" stroke-width="2.5" stroke-linecap="round"/>
+          </svg>
+          <div>
+            <strong>Online w całej Polsce</strong>
+            <p>Spotykamy się przez internet — wystarczy komputer i kamerka. Bez dojazdów i poczekalni.</p>
+          </div>
+        </div>
+        <div class="sw-trustbar__item sw-reveal" style="--sw-delay:0.24s">
+          <svg viewBox="0 0 48 48" fill="none" aria-hidden="true">
+            <circle cx="24" cy="24" r="22" fill="rgba(238,187,94,0.18)"/>
+            <path d="M16 14h12l6 6v14a2 2 0 0 1-2 2H16a2 2 0 0 1-2-2V16a2 2 0 0 1 2-2z" stroke="#EEBB5E" stroke-width="2.5" stroke-linejoin="round"/>
+            <path d="M19 25h10M19 30h7" stroke="#EEBB5E" stroke-width="2.5" stroke-linecap="round"/>
+          </svg>
+          <div>
+            <strong>Materiały do domu</strong>
+            <p>Po każdej sesji dostajesz ćwiczenia i gry, dzięki którym terapia trwa także między spotkaniami.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         4. OFERTA — Z CZYM POMAGAM
+         ==================================================================== -->
+    <section class="sw-section" id="oferta" aria-labelledby="sw-offer-title">
+      <div class="sw-container">
+        <p class="sw-kicker sw-reveal">Oferta</p>
+        <h2 class="sw-section-title sw-reveal" id="sw-offer-title">Z czym pomagam</h2>
+        <p class="sw-section-lead sw-reveal" style="--sw-delay:0.1s">
+          Każde dziecko jest inne — dlatego terapię zawsze zaczynam od rozmowy z rodzicem
+          i rzetelnej diagnozy. Oto obszary, w których pracuję najczęściej.
+        </p>
+
+        <div class="sw-offer__grid">
+          <article class="sw-card sw-reveal">
+            <div class="sw-card__icon sw-card__icon--coral">
+              <svg viewBox="0 0 32 32" fill="none" stroke="#D9663F" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M6 13a8 8 0 0 1 8-8h4a8 8 0 0 1 8 8v2a8 8 0 0 1-8 8h-2l-6 5v-5.5A8 8 0 0 1 6 15z"/>
+                <path d="M12 13.5h.01M16.5 13.5h.01M21 13.5h.01"/>
+              </svg>
+            </div>
+            <h3>Wady wymowy</h3>
+            <p>Seplenienie, reranie, mowa bezdźwięczna i inne trudności artykulacyjne.
+            Pracujemy w zabawie, krok po kroku, aż głoska „usiądzie" na swoim miejscu.</p>
+          </article>
+
+          <article class="sw-card sw-reveal" style="--sw-delay:0.08s">
+            <div class="sw-card__icon sw-card__icon--green">
+              <svg viewBox="0 0 32 32" fill="none" stroke="#1E4A3F" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M16 27V10M16 10c0-3.3 2.7-6 6-6 0 3.3-2.7 6-6 6zM16 16c0-3.3-2.7-6-6-6 0 3.3 2.7 6 6 6z"/>
+                <path d="M8 27h16"/>
+              </svg>
+            </div>
+            <h3>Opóźniony rozwój mowy</h3>
+            <p>Gdy dziecko mówi mało, niewyraźnie albo „po swojemu". Pomagam rozbudzić mowę
+            i pokazuję rodzicom, jak wspierać ją na co dzień.</p>
+          </article>
+
+          <article class="sw-card sw-reveal" style="--sw-delay:0.16s">
+            <div class="sw-card__icon sw-card__icon--butter">
+              <svg viewBox="0 0 32 32" fill="none" stroke="#B98A2E" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M4 16c3-5 6-5 8 0s5 5 8 0 5-5 8 0"/>
+                <path d="M4 24c3-5 6-5 8 0s5 5 8 0 5-5 8 0" opacity="0.5"/>
+              </svg>
+            </div>
+            <h3>Jąkanie</h3>
+            <p>Niepłynność mowy u dzieci wymaga delikatności i spokoju. Uczę technik płynnego
+            mówienia i wspieram dziecko w budowaniu pewności siebie.</p>
+          </article>
+
+          <article class="sw-card sw-reveal" style="--sw-delay:0.24s">
+            <div class="sw-card__icon sw-card__icon--green">
+              <svg viewBox="0 0 32 32" fill="none" stroke="#1E4A3F" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="16" cy="16" r="12"/>
+                <path d="M4 16h24M16 4c-5 6-5 18 0 24 5-6 5-18 0-24z"/>
+              </svg>
+            </div>
+            <h3>Dzieci dwujęzyczne</h3>
+            <p>Wspieram rodziny mieszkające za granicą i dzieci dorastające w dwóch językach —
+            tak, by polszczyzna rozwijała się pięknie i bez presji.</p>
+          </article>
+
+          <article class="sw-card sw-reveal" style="--sw-delay:0.32s">
+            <div class="sw-card__icon sw-card__icon--coral">
+              <svg viewBox="0 0 32 32" fill="none" stroke="#D9663F" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="14" cy="14" r="8"/>
+                <path d="M20 20l7 7"/>
+                <path d="M11 14h6M14 11v6"/>
+              </svg>
+            </div>
+            <h3>Diagnoza logopedyczna</h3>
+            <p>Dokładna ocena rozwoju mowy dziecka z pisemnym podsumowaniem i zaleceniami.
+            To dobry pierwszy krok, jeśli coś Cię niepokoi.</p>
+          </article>
+
+          <article class="sw-card sw-reveal" style="--sw-delay:0.4s">
+            <div class="sw-card__icon sw-card__icon--butter">
+              <svg viewBox="0 0 32 32" fill="none" stroke="#B98A2E" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="4" y="7" width="24" height="16" rx="2.5"/>
+                <path d="M12 27h8M16 23v4"/>
+                <path d="M13 13l5 2.5-5 2.5z" fill="#B98A2E" stroke="none"/>
+              </svg>
+            </div>
+            <h3>Terapia online</h3>
+            <p>Regularne sesje przez kamerkę — z planem terapii, grami na ekranie
+            i materiałami do ćwiczeń w domu. Dzieci szybko ją polubią.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         5. JAK PRACUJĘ
+         ==================================================================== -->
+    <section class="sw-section" id="jak-pracuje" aria-labelledby="sw-how-title" style="padding-block: 0;">
+      <div class="sw-container">
+        <div class="sw-how">
+          <div class="sw-section-inner">
+            <p class="sw-kicker sw-reveal">Jak pracuję</p>
+            <h2 class="sw-section-title sw-reveal" id="sw-how-title">Trzy proste kroki do pięknej mowy</h2>
+            <p class="sw-section-lead sw-reveal" style="--sw-delay:0.1s">
+              Od pierwszego kliknięcia do regularnej terapii — wszystko odbywa się online
+              i w tempie dopasowanym do Twojego dziecka.
+            </p>
+
+            <div class="sw-steps">
+              <article class="sw-step sw-reveal">
+                <h3>Rezerwacja online</h3>
+                <p>Wybierasz dogodny termin w kalendarzu i opłacasz wizytę (BLIK lub karta).
+                Potwierdzenie przyjdzie e-mailem i SMS-em.</p>
+              </article>
+              <article class="sw-step sw-reveal" style="--sw-delay:0.12s">
+                <h3>Konsultacja i diagnoza — 45 min</h3>
+                <p>Poznaję Twoje dziecko, rozmawiam z Tobą i oceniam rozwój mowy.
+                Kończymy spotkanie z konkretnym planem działania.</p>
+              </article>
+              <article class="sw-step sw-reveal" style="--sw-delay:0.24s">
+                <h3>Terapia + materiały do domu</h3>
+                <p>Regularne sesje online, a między nimi — ćwiczenia i zabawy,
+                które utrwalają postępy w domowym zaciszu.</p>
+              </article>
+            </div>
+
+            <div class="sw-how__highlight sw-reveal">
+              <svg class="sw-how__highlight-icon" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+                <circle cx="32" cy="32" r="30" fill="rgba(238,187,94,0.2)"/>
+                <path d="M20 26a6 6 0 0 1 6-6h12a6 6 0 0 1 6 6v8a6 6 0 0 1-6 6h-5l-7 6v-6h0a6 6 0 0 1-6-6z" fill="#EEBB5E"/>
+                <path d="M27 29.5h10M27 33.5h6" stroke="#1E4A3F" stroke-width="2.2" stroke-linecap="round"/>
+              </svg>
+              <div>
+                <h3>Co dostajesz w ramach każdej sesji?</h3>
+                <ul>
+                  <li>45-minutową sesję na żywo, prowadzoną w formie zabawy i ćwiczeń przy kamerce</li>
+                  <li>zestaw ćwiczeń i gier do wspólnej pracy w domu — dopasowany do etapu terapii</li>
+                  <li>krótkie podsumowanie postępów dla rodzica, żebyś zawsze wiedział/a, na czym stoimy</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         6. STREFA RODZICA
+         ==================================================================== -->
+    <section class="sw-section" id="strefa-rodzica" aria-labelledby="sw-parent-title">
+      <div class="sw-container">
+        <p class="sw-kicker sw-reveal">Strefa rodzica</p>
+        <h2 class="sw-section-title sw-reveal" id="sw-parent-title">Rodzic jest częścią terapii</h2>
+        <p class="sw-section-lead sw-reveal" style="--sw-delay:0.1s">
+          Najwięcej dzieje się między sesjami — dlatego dbam o to, żebyś dokładnie wiedział/a,
+          jak ćwiczyć z dzieckiem w domu i jak śledzić jego postępy.
+        </p>
+
+        <div class="sw-parent__grid">
+          <article class="sw-card sw-reveal">
+            <div class="sw-card__icon sw-card__icon--coral">
+              <svg viewBox="0 0 32 32" fill="none" stroke="#D9663F" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M8 4h12l6 6v18H8z"/>
+                <path d="M20 4v6h6"/>
+                <path d="M12 17h8M12 22h5"/>
+              </svg>
+            </div>
+            <h3>Karty pracy PDF</h3>
+            <p>Gotowe do wydruku ćwiczenia i zabawy logopedyczne — dopasowane do tego,
+            nad czym aktualnie pracujemy z Twoim dzieckiem.</p>
+          </article>
+          <article class="sw-card sw-reveal" style="--sw-delay:0.1s">
+            <div class="sw-card__icon sw-card__icon--green">
+              <svg viewBox="0 0 32 32" fill="none" stroke="#1E4A3F" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="9" y="3" width="14" height="26" rx="3"/>
+                <path d="M14 25h4"/>
+                <path d="M13.5 12l5 3-5 3z" fill="#1E4A3F" stroke="none"/>
+              </svg>
+            </div>
+            <h3>Polecane aplikacje</h3>
+            <p>Sprawdzone, bezpieczne aplikacje i gry, które wspierają rozwój mowy —
+            zamiast bezcelowego ekranu, ekran który pomaga.</p>
+          </article>
+          <article class="sw-card sw-reveal" style="--sw-delay:0.2s">
+            <div class="sw-card__icon sw-card__icon--butter">
+              <svg viewBox="0 0 32 32" fill="none" stroke="#B98A2E" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 27V18M13 27V11M21 27V14M29 27V6"/>
+                <path d="M3 27h28"/>
+              </svg>
+            </div>
+            <h3>Podsumowania postępów</h3>
+            <p>Po każdej sesji otrzymujesz krótką notatkę: co ćwiczyliśmy, co już działa
+            i na co zwrócić uwagę w nadchodzącym tygodniu.</p>
+          </article>
+        </div>
+
+        <p class="sw-parent__note sw-reveal">
+          Materiały ze Strefy rodzica otrzymują rodziny w trakcie terapii.
+          <a href="#rezerwacja">Umów pierwszą konsultację, aby zacząć →</a>
+        </p>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         7. OPINIE
+         ==================================================================== -->
+    <section class="sw-section" id="opinie" aria-labelledby="sw-reviews-title" style="padding-block: 0;">
+      <div class="sw-container">
+        <div class="sw-reviews">
+          <div class="sw-section-inner">
+            <p class="sw-kicker sw-reveal">Opinie</p>
+            <h2 class="sw-section-title sw-reveal" id="sw-reviews-title">Co mówią rodzice</h2>
+            <p class="sw-section-lead sw-reveal" style="--sw-delay:0.1s">
+              Najpiękniejszą nagrodą w mojej pracy jest moment, w którym dziecko zaczyna
+              mówić śmiało i z radością. Oto kilka głosów rodziców.
+            </p>
+
+            <div class="sw-reviews__grid">
+              <article class="sw-review sw-reveal">
+                <span class="sw-review__stars" aria-label="Ocena: 5 na 5">
+                  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3 6.6 7 .9-5.2 4.9 1.4 7-6.2-3.5-6.2 3.5 1.4-7L2 9.5l7-.9z"/></svg>
+                  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3 6.6 7 .9-5.2 4.9 1.4 7-6.2-3.5-6.2 3.5 1.4-7L2 9.5l7-.9z"/></svg>
+                  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3 6.6 7 .9-5.2 4.9 1.4 7-6.2-3.5-6.2 3.5 1.4-7L2 9.5l7-.9z"/></svg>
+                  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3 6.6 7 .9-5.2 4.9 1.4 7-6.2-3.5-6.2 3.5 1.4-7L2 9.5l7-.9z"/></svg>
+                  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3 6.6 7 .9-5.2 4.9 1.4 7-6.2-3.5-6.2 3.5 1.4-7L2 9.5l7-.9z"/></svg>
+                </span>
+                <p>Po trzech miesiącach zajęć Staś w końcu powiedział „rower" zamiast „lowel" —
+                popłakałam się ze wzruszenia. Zajęcia online okazały się strzałem w dziesiątkę,
+                syn traktuje je jak zabawę i sam pyta, kiedy następne.</p>
+                <footer>
+                  <span class="sw-review__avatar" aria-hidden="true">K</span>
+                  <div>Katarzyna, mama Stasia (6 l.)<span>Poznań</span></div>
+                </footer>
+              </article>
+              <article class="sw-review sw-reveal" style="--sw-delay:0.12s">
+                <span class="sw-review__stars" aria-label="Ocena: 5 na 5">
+                  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3 6.6 7 .9-5.2 4.9 1.4 7-6.2-3.5-6.2 3.5 1.4-7L2 9.5l7-.9z"/></svg>
+                  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3 6.6 7 .9-5.2 4.9 1.4 7-6.2-3.5-6.2 3.5 1.4-7L2 9.5l7-.9z"/></svg>
+                  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3 6.6 7 .9-5.2 4.9 1.4 7-6.2-3.5-6.2 3.5 1.4-7L2 9.5l7-.9z"/></svg>
+                  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3 6.6 7 .9-5.2 4.9 1.4 7-6.2-3.5-6.2 3.5 1.4-7L2 9.5l7-.9z"/></svg>
+                  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3 6.6 7 .9-5.2 4.9 1.4 7-6.2-3.5-6.2 3.5 1.4-7L2 9.5l7-.9z"/></svg>
+                </span>
+                <p>Mieszkamy w małej miejscowości i dojazd do logopedy zajmował nam pół dnia.
+                Teraz Hania ćwiczy z panią Martą z domu, a ja dokładnie wiem, co robić między
+                sesjami. Widzimy ogromny postęp w wymowie głoski „sz".</p>
+                <footer>
+                  <span class="sw-review__avatar" aria-hidden="true">M</span>
+                  <div>Marcin, tata Hani (5 l.)<span>Łomża</span></div>
+                </footer>
+              </article>
+              <article class="sw-review sw-reveal" style="--sw-delay:0.24s">
+                <span class="sw-review__stars" aria-label="Ocena: 5 na 5">
+                  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3 6.6 7 .9-5.2 4.9 1.4 7-6.2-3.5-6.2 3.5 1.4-7L2 9.5l7-.9z"/></svg>
+                  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3 6.6 7 .9-5.2 4.9 1.4 7-6.2-3.5-6.2 3.5 1.4-7L2 9.5l7-.9z"/></svg>
+                  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3 6.6 7 .9-5.2 4.9 1.4 7-6.2-3.5-6.2 3.5 1.4-7L2 9.5l7-.9z"/></svg>
+                  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3 6.6 7 .9-5.2 4.9 1.4 7-6.2-3.5-6.2 3.5 1.4-7L2 9.5l7-.9z"/></svg>
+                  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3 6.6 7 .9-5.2 4.9 1.4 7-6.2-3.5-6.2 3.5 1.4-7L2 9.5l7-.9z"/></svg>
+                </span>
+                <p>Antek długo prawie nie mówił i bardzo się o niego martwiliśmy. Pani Marta nie
+                tylko pracuje z synem, ale też tłumaczy nam, rodzicom, jak wspierać jego mowę
+                na co dzień. Po pół roku Antek buduje całe zdania.</p>
+                <footer>
+                  <span class="sw-review__avatar" aria-hidden="true">A</span>
+                  <div>Agnieszka, mama Antka (4 l.)<span>Wrocław</span></div>
+                </footer>
+              </article>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         8. REZERWACJA
+         ==================================================================== -->
+    <section class="sw-section" id="rezerwacja" aria-labelledby="sw-booking-title">
+      <div class="sw-container">
+        <div class="sw-booking__grid">
+          <div>
+            <p class="sw-kicker sw-reveal">Rezerwacja</p>
+            <h2 class="sw-section-title sw-reveal" id="sw-booking-title">Umów konsultację dla swojego dziecka</h2>
+            <p class="sw-section-lead sw-reveal" style="--sw-delay:0.1s">
+              Pierwsze spotkanie to konsultacja z diagnozą — poznaję Twoje dziecko
+              i wspólnie ustalamy plan terapii. Wybierz termin, który Ci pasuje.
+            </p>
+
+            <div class="sw-booking__perks">
+              <div class="sw-perk sw-reveal">
+                <svg viewBox="0 0 40 40" fill="none" aria-hidden="true">
+                  <circle cx="20" cy="20" r="19" fill="rgba(30,74,63,0.1)"/>
+                  <rect x="10" y="12" width="20" height="13" rx="2" stroke="#1E4A3F" stroke-width="2.2"/>
+                  <path d="M15 29h10" stroke="#1E4A3F" stroke-width="2.2" stroke-linecap="round"/>
+                </svg>
+                <div>
+                  <strong>Spotkanie w pełni online</strong>
+                  <span>Wystarczy komputer z kamerką — link do spotkania dostaniesz po rezerwacji.</span>
+                </div>
+              </div>
+              <div class="sw-perk sw-reveal" style="--sw-delay:0.08s">
+                <svg viewBox="0 0 40 40" fill="none" aria-hidden="true">
+                  <circle cx="20" cy="20" r="19" fill="rgba(233,123,87,0.13)"/>
+                  <path d="M11 14l9 7 9-7M11 14h18v13H11z" stroke="#D9663F" stroke-width="2.2" stroke-linejoin="round"/>
+                </svg>
+                <div>
+                  <strong>Potwierdzenie e-mail + SMS</strong>
+                  <span>Od razu po rezerwacji, z przypomnieniem przed wizytą.</span>
+                </div>
+              </div>
+              <div class="sw-perk sw-reveal" style="--sw-delay:0.16s">
+                <svg viewBox="0 0 40 40" fill="none" aria-hidden="true">
+                  <circle cx="20" cy="20" r="19" fill="rgba(238,187,94,0.2)"/>
+                  <circle cx="20" cy="20" r="9" stroke="#B98A2E" stroke-width="2.2"/>
+                  <path d="M20 15v5l3.5 2.5" stroke="#B98A2E" stroke-width="2.2" stroke-linecap="round"/>
+                </svg>
+                <div>
+                  <strong>Bezpłatne odwołanie do 24 h</strong>
+                  <span>Plany się zmieniają — termin możesz bezpłatnie odwołać lub przełożyć do 24 h przed wizytą.</span>
+                </div>
+              </div>
+              <div class="sw-perk sw-reveal" style="--sw-delay:0.24s">
+                <svg viewBox="0 0 40 40" fill="none" aria-hidden="true">
+                  <circle cx="20" cy="20" r="19" fill="rgba(30,74,63,0.1)"/>
+                  <path d="M13 11h14v18l-2.4-1.6L22.2 29l-2.2-1.6L17.8 29l-2.4-1.6L13 29z" stroke="#1E4A3F" stroke-width="2.2" stroke-linejoin="round"/>
+                  <path d="M17 17h6M17 21h4" stroke="#1E4A3F" stroke-width="2.2" stroke-linecap="round"/>
+                </svg>
+                <div>
+                  <strong>Rachunek na życzenie</strong>
+                  <span>Po wizycie mogę wystawić rachunek — wystarczy zaznaczyć to przy rezerwacji.</span>
+                </div>
+              </div>
+            </div>
+
+            <p class="sw-booking__price sw-reveal">
+              <strong>180 zł</strong>
+              <span>/ konsultacja 45 min</span>
+            </p>
+          </div>
+
+          <div class="sw-booking__panel sw-reveal" style="--sw-delay:0.15s">
+            <h3>Wybierz termin</h3>
+            <p>Kalendarz pokazuje wyłącznie wolne terminy — rezerwacja zajmuje mniej niż 2 minuty.</p>
+
+            <!-- ============================================================
+                 SLOT: tu wejdzie shortcode Amelia [ameliastepbooking]
+                 lub koszyk WooCommerce.
+                 W WordPressie podmień zawartość poniższego diva na shortcode
+                 wtyczki rezerwacyjnej. Przycisk-zaślepkę można wtedy usunąć
+                 lub podpiąć pod otwieranie widżetu.
+                 ============================================================ -->
+            <div class="sw-booking__slot" id="sw-booking-slot" aria-label="Miejsce na widżet rezerwacji">
+              <p>Tu pojawi się kalendarz rezerwacji.<br>
+              <small>(miejsce na widżet Amelia / WooCommerce)</small></p>
+            </div>
+            <!-- /SLOT -->
+
+            <label class="sw-consent">
+              <input type="checkbox" id="sw-consent-checkbox">
+              <span>Wyrażam zgodę na przetwarzanie danych w celu obsługi rezerwacji zgodnie z
+              <a href="/polityka-prywatnosci/">Polityką prywatności</a>.</span>
+            </label>
+
+            <!-- Zaślepka: docelowo otwiera widżet rezerwacji -->
+            <button type="button" class="sw-btn sw-btn--primary sw-booking__cta" id="sw-booking-cta">
+              Umów konsultację
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </button>
+
+            <p class="sw-booking__payment">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg>
+              Płatność (BLIK/karta) realizujesz przy rezerwacji.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         9. FAQ
+         ==================================================================== -->
+    <section class="sw-section" id="faq" aria-labelledby="sw-faq-title" style="padding-top: 0;">
+      <div class="sw-container">
+        <p class="sw-kicker sw-reveal">Częste pytania</p>
+        <h2 class="sw-section-title sw-reveal" id="sw-faq-title">Pytania, które słyszę najczęściej</h2>
+        <p class="sw-section-lead sw-reveal" style="--sw-delay:0.1s">
+          Jeśli nie znajdziesz tu odpowiedzi — napisz do mnie, chętnie rozwieję wątpliwości.
+        </p>
+
+        <div class="sw-faq__list">
+          <div class="sw-faq__item sw-reveal">
+            <button class="sw-faq__question" aria-expanded="false">
+              Czy terapia logopedyczna online jest skuteczna?
+              <span class="sw-faq__chevron" aria-hidden="true">
+                <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6l5 5 5-5"/></svg>
+              </span>
+            </button>
+            <div class="sw-faq__answer">
+              <div class="sw-faq__answer-inner">
+                <p>Tak — badania i moja codzienna praktyka pokazują, że dzieci osiągają w terapii
+                online takie same postępy jak na zajęciach stacjonarnych. Kluczem jest regularność,
+                dobre przygotowanie zajęć i zaangażowanie rodzica w ćwiczenia domowe. Dzieci
+                świetnie odnajdują się przy ekranie, a gry i materiały interaktywne dodatkowo
+                je motywują.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="sw-faq__item sw-reveal" style="--sw-delay:0.06s">
+            <button class="sw-faq__question" aria-expanded="false">
+              Jak długo trwa terapia?
+              <span class="sw-faq__chevron" aria-hidden="true">
+                <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6l5 5 5-5"/></svg>
+              </span>
+            </button>
+            <div class="sw-faq__answer">
+              <div class="sw-faq__answer-inner">
+                <p>To zależy od rodzaju trudności, wieku dziecka i systematyczności ćwiczeń.
+                Korekta pojedynczej głoski może zająć od kilku tygodni do kilku miesięcy, a praca
+                nad opóźnionym rozwojem mowy zwykle trwa dłużej. Po diagnozie przedstawiam
+                realny plan i na bieżąco informuję Cię o postępach — nie przeciągam terapii
+                ani jednego spotkania dłużej, niż to potrzebne.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="sw-faq__item sw-reveal" style="--sw-delay:0.12s">
+            <button class="sw-faq__question" aria-expanded="false">
+              Jak przygotować dziecko do zajęć online?
+              <span class="sw-faq__chevron" aria-hidden="true">
+                <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6l5 5 5-5"/></svg>
+              </span>
+            </button>
+            <div class="sw-faq__answer">
+              <div class="sw-faq__answer-inner">
+                <p>Wystarczy komputer lub tablet z kamerą i mikrofonem, stabilny internet
+                i spokojne miejsce bez rozpraszaczy. Warto, by dziecko siedziało wygodnie przy
+                stole, a młodszym dzieciom na początku towarzyszył rodzic. Przed pierwszym
+                spotkaniem wyślę Ci krótką instrukcję — wszystko jest naprawdę proste.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="sw-faq__item sw-reveal" style="--sw-delay:0.18s">
+            <button class="sw-faq__question" aria-expanded="false">
+              Od jakiego wieku dziecko może uczestniczyć w terapii online?
+              <span class="sw-faq__chevron" aria-hidden="true">
+                <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6l5 5 5-5"/></svg>
+              </span>
+            </button>
+            <div class="sw-faq__answer">
+              <div class="sw-faq__answer-inner">
+                <p>Najczęściej pracuję online z dziećmi od około 3.–4. roku życia — w tym wieku
+                większość maluchów potrafi już skupić się przy ekranie na zabawie z panią
+                logopedą. W przypadku młodszych dzieci zajęcia mają formę konsultacji
+                z rodzicem: pokazuję, jak stymulować rozwój mowy w codziennych sytuacjach.
+                Najlepiej zacząć od konsultacji — wspólnie ocenimy, jaka forma będzie najlepsza.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="sw-faq__item sw-reveal" style="--sw-delay:0.24s">
+            <button class="sw-faq__question" aria-expanded="false">
+              Czy mogę otrzymać rachunek za zajęcia?
+              <span class="sw-faq__chevron" aria-hidden="true">
+                <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6l5 5 5-5"/></svg>
+              </span>
+            </button>
+            <div class="sw-faq__answer">
+              <div class="sw-faq__answer-inner">
+                <p>Tak, na życzenie wystawiam rachunek za konsultacje i zajęcia terapeutyczne.
+                Wystarczy zaznaczyć taką potrzebę podczas rezerwacji albo napisać do mnie
+                po wizycie.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ======================================================================
+       10. STOPKA
+       ====================================================================== -->
+  <footer class="sw-footer" id="kontakt">
+    <div class="sw-container sw-footer__inner">
+      <div class="sw-footer__grid">
+        <div>
+          <a href="#start" class="sw-logo" aria-label="Słowik — strona główna">
+            <svg viewBox="0 0 48 48" fill="none" aria-hidden="true">
+              <circle cx="24" cy="24" r="23" fill="#FAF4E9"/>
+              <path d="M14 30c0-7 5-12.5 11.5-12.5 3 0 5.5 1.2 7.2 3.2 1 1.2.7 2.4-.6 2.8l-3.4 1c2 .6 3.4 2 3.4 4.4 0 4.4-4 7.6-9.1 7.6-5.3 0-9-2.7-9-6.5z" fill="#1E4A3F"/>
+              <circle cx="29.5" cy="20.6" r="1.3" fill="#FAF4E9"/>
+              <path d="M33.5 22.5l4.5-1.4-4 3.2z" fill="#E97B57"/>
+              <path d="M18 36.5c.4 1.6.4 2.8 0 4M22 37c.3 1.3.3 2.4 0 3.5" stroke="#1E4A3F" stroke-width="1.6" stroke-linecap="round"/>
+              <path d="M36.5 12.5v5.2a1.9 1.9 0 1 1-1.2-1.8v-4.2l4-1.2v4.4a1.9 1.9 0 1 1-1.2-1.8V11l-1.6.5z" fill="#E97B57"/>
+            </svg>
+            <span>Słowik<small>elogopedka.pl</small></span>
+          </a>
+          <p class="sw-footer__about">
+            Terapia logopedyczna online dla dzieci w całej Polsce.
+            Marta Wajdziak — logopeda i pedagog.
+          </p>
+          <a href="#rezerwacja" class="sw-btn sw-btn--light">Umów konsultację</a>
+        </div>
+
+        <div>
+          <h3>Kontakt</h3>
+          <ul class="sw-footer__list">
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3-8.7A2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.13.96.36 1.9.7 2.8a2 2 0 0 1-.45 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.45c.9.34 1.84.57 2.8.7A2 2 0 0 1 22 16.9z"/></svg>
+              <a href="tel:+48000000000">[telefon]</a>
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>
+              <a href="mailto:kontakt@elogopedka.pl">[e-mail]</a>
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+              <span>pon.–pt. 9:00–18:00</span>
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg>
+              <span>[miasto] / online w całej Polsce</span>
+            </li>
+          </ul>
+        </div>
+
+        <div>
+          <h3>Informacje</h3>
+          <ul class="sw-footer__list">
+            <li><a href="/polityka-prywatnosci/">Polityka prywatności</a></li>
+            <li><a href="/rodo/">RODO — informacje o przetwarzaniu danych</a></li>
+            <li><a href="/regulamin/">Regulamin</a></li>
+            <li><a href="#" title="Strefa pacjenta — już wkrótce">Strefa pacjenta (wkrótce)</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="sw-footer__bottom">
+        <p>© <span id="sw-year">2026</span> Słowik · elogopedka.pl · Marta Wajdziak</p>
+        <p>Terapia logopedyczna online dla dzieci</p>
+      </div>
+    </div>
+  </footer>
+
+</div><!-- /.sw-portal -->
+
+<script>
+(function () {
+  "use strict";
+
+  /* --- Sticky nav: cień po scrollu --- */
+  var nav = document.getElementById("sw-nav");
+  if (nav) {
+    var onScroll = function () {
+      nav.classList.toggle("is-scrolled", window.scrollY > 8);
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    onScroll();
+  }
+
+  /* --- Hamburger (mobile) --- */
+  var burger = document.getElementById("sw-burger");
+  var links = document.getElementById("sw-nav-links");
+  if (burger && links) {
+    burger.addEventListener("click", function () {
+      var open = links.classList.toggle("is-open");
+      burger.setAttribute("aria-expanded", open ? "true" : "false");
+      burger.setAttribute("aria-label", open ? "Zamknij menu" : "Otwórz menu");
+    });
+    /* Zamknij menu po kliknięciu w link */
+    links.addEventListener("click", function (e) {
+      if (e.target.closest("a")) {
+        links.classList.remove("is-open");
+        burger.setAttribute("aria-expanded", "false");
+      }
+    });
+  }
+
+  /* --- Animacje wejścia sekcji (IntersectionObserver, staggered) --- */
+  var revealEls = document.querySelectorAll(".sw-reveal");
+  if ("IntersectionObserver" in window && revealEls.length) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("is-visible");
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.15, rootMargin: "0px 0px -40px 0px" });
+    revealEls.forEach(function (el) { io.observe(el); });
+  } else {
+    revealEls.forEach(function (el) { el.classList.add("is-visible"); });
+  }
+
+  /* --- Accordion FAQ --- */
+  var faqItems = document.querySelectorAll(".sw-faq__item");
+  faqItems.forEach(function (item) {
+    var btn = item.querySelector(".sw-faq__question");
+    if (!btn) return;
+    btn.addEventListener("click", function () {
+      var isOpen = item.classList.contains("is-open");
+      /* Zamknij pozostałe */
+      faqItems.forEach(function (other) {
+        other.classList.remove("is-open");
+        var b = other.querySelector(".sw-faq__question");
+        if (b) b.setAttribute("aria-expanded", "false");
+      });
+      if (!isOpen) {
+        item.classList.add("is-open");
+        btn.setAttribute("aria-expanded", "true");
+      }
+    });
+  });
+
+  /* --- Przycisk-zaślepka rezerwacji ---
+     Docelowo: otwiera widżet Amelia / przenosi do koszyka WooCommerce.
+     Na razie: delikatnie podświetla slot kalendarza. */
+  var bookingCta = document.getElementById("sw-booking-cta");
+  var bookingSlot = document.getElementById("sw-booking-slot");
+  if (bookingCta && bookingSlot) {
+    bookingCta.addEventListener("click", function () {
+      bookingSlot.scrollIntoView({ behavior: "smooth", block: "center" });
+      bookingSlot.style.transition = "border-color 0.3s ease, background-color 0.3s ease";
+      bookingSlot.style.borderColor = "#E97B57";
+      bookingSlot.style.backgroundColor = "rgba(233, 123, 87, 0.07)";
+      window.setTimeout(function () {
+        bookingSlot.style.borderColor = "";
+        bookingSlot.style.backgroundColor = "";
+      }, 1600);
+    });
+  }
+
+  /* --- Rok w stopce --- */
+  var yearEl = document.getElementById("sw-year");
+  if (yearEl) yearEl.textContent = String(new Date().getFullYear());
+})();
+</script>
+</body>
+</html>
